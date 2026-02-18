@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <title>Gold Dollar Building Jacob Fontaine</title>
+  <meta itemprop="name" content="Gold Dollar Building Jacob Fontaine">
+  <meta name="twitter:title" content="Gold Dollar Building Jacob Fontaine">
+  <meta property="og:title" content="Gold Dollar Building Jacob Fontaine">
+  <meta property="og:site_name" content="Gold Dollar Building Jacob Fontaine">
+  <meta name="description" content="">
+  <meta itemprop="description" content="">
+  <meta property="og:description" content="">
+  <meta name="twitter:description" content="">
+  <script crossorigin="anonymous" src="./external/xrextras/xrextras.js"></script>
+  <script crossorigin="anonymous" src="./external/landing-page/landing-page.js"></script>
+  <script crossorigin="anonymous" src="./external/xr/xr.js" async="true" data-preload-chunks="face, slam">
+  </script>
+
+<!-- Copyright (c) 2024 8th Wall, Inc. -->
+<!-- head.html is optional; elements will be added to your html head before app.js is loaded. -->
+
+<!-- Use "8thwall:" meta tags to hook into 8th Wall's build process and developer tools. -->
+<!-- <meta name="8thwall:renderer" content="aframe:1.5.0" /> -->
+<script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+<script src="./external/scripts/aframe-extras-7.2.0.min.js" crossorigin="anonymous"></script>
+<meta name="8thwall:package" content="@8thwall.xrextras"/>
+<meta name="8thwall:package" content="@8thwall.landing-page"/>
+
+<!-- Add GIF for sharing -->
+<!-- <meta property="og:image" content="https://i.giphy.com/media/rAi32DNlsWNpItOpDr/giphy.gif" /> -->
+
+</head>
+
+<body>
+<script src="bundle.js"></script>
+<!-- Copyright (c) 2022 8th Wall, Inc. -->
+<!-- body.html is optional; elements will be added to your html body after app.js is loaded. -->
+
+<div class="over">
+  <span id="promptText">Tap to place Jacob Fontaine</span>
+  <span id="captionText"></span>
+  <!-- <button onclick="document.getElementById('DialogueSound').play()">Play Audio</button> -->
+</div>
+
+<!-- Add the tap-place component to the scene so it has an effect -->
+<a-scene
+  tap-place
+  caption-comp
+  landing-page
+  xrextras-loading
+  xrextras-runtime-error
+  renderer="colorManagement:true; physicallyCorrectLights:true"
+  renderer.useLegacyLights="false;"
+  xrweb="
+    allowedDevices: any;
+    defaultEnvironmentFogIntensity: 0.5; 
+    defaultEnvironmentFloorTexture: #groundTex; 
+    defaultEnvironmentFloorColor: #FFF;
+    defaultEnvironmentSkyBottomColor: #B4C4CC; 
+    defaultEnvironmentSkyTopColor: #5ac8fa;
+    defaultEnvironmentSkyGradientStrength: 0.5;">
+  <!-- We can define assets here to be loaded when A-Frame initializes -->
+  <a-assets>
+    <!-- <img id="groundTex" src="assets/sand.jpg" /> -->
+    <a-asset-item
+      id="jacobModel"
+      src="assets/Jacob_animations_blendshapes_addIdle_slowHold_VO2.glb"></a-asset-item>
+    <a-asset-item id="buildingModel" src="assets/GDB_low_rotated.glb"></a-asset-item>
+    <audio id="DialogueSound" src="assets/Gold_Dollar_Building.mp3" preload="auto"></audio>
+    <!-- <a-asset-item id="birdModel" src="assets/bird_1.glb" animation-mixer="clip:*;"></a-asset-item> -->
+
+    <a-entity
+      id="captionController"
+      captions="script: Hello, everybody. My name is Jacob Fontaine, and you may have heard I was a “Baptist preacher, a political leader, newspaper publisher, and community organizer”, particularly within the Black community. Allow me to reintroduce myself. I was born in Arkansas, back when human trafficking was perfectly legal in the USA. So that’s how I was brought here to Austin, Texas. I started preaching while I was still enslaved and I founded the First Baptist Church – Colored Church – in 1867. 
+I established five other Black Baptist churches in Central Texas… I was politically active in Travis County during Reconstruction, organized Black voters and, I advocated for the establishment of the University of Texas at Austin.
+Again my name is Jacob Fontaine, as in Jacob Fontaine Lane not too far from here, but this is not about a street with my name on it. In fact, this is not about a single street or a single part of town either. This is historically rooted, emotionally engaging, and culturally respectful storytelling about building Black institutions and communities. I won’t be too formal, yet it’s still education for any and every generation. And this first stop on the tour had to be the home of my community-based publication: the Gold Dollar Building.
+In 1876, I founded The Gold Dollar, one of the first Black weekly newspapers in the South, I founded the Gold Dollar to educate and strengthen the Black community. We were still living in the shadow of enslavement, and this made reading, writing, and communication crucial keys to freedom. The Gold Dollar was the first Black-owned newspaper in this capital city, known by some as the First Black Newspaper West of the Mississippi. Between 1870 and 1900, this was among 48 Black-owned commercial newspapers in Texas. Nowadays, the Gold Dollar building is not just a former newspaper office though, this is the last standing structure of Wheatville, a freedom colony in Central Austin. My son and my grandson went on to start even more newspapers. See- Not only is storytelling important, it’s why we’re here right now! It’s why I’m talking to you. My name Fontaine is an old french word for “fountain”, and a lot of history in this town flows through me and the people around me.
+I’ll be your narrator on six stops that span through history, from Reconstruction to World War II to the day you hear this."
+      info="duration: 172; chunkSize: 6; audioId: DialogueSound; textId: captionText"></a-entity>
+    <a-entity
+      gltf-model="#jacobModel"
+      anim-controller="lipSyncClip: Jacob Fontaine-LipSyncAction; audioId: DialogueSound"></a-entity>
+  </a-assets>
+
+  <a-entity id="dialogueEntity" sound="src: #DialogueSound; autoplay: false; positional: false;">
+  </a-entity>
+
+  <!-- The raycaster will emit mouse events on scene objects specified with the cantap class -->
+  <a-camera
+    id="camera"
+    position="0 8 8"
+    raycaster="objects: .cantap"
+    cursor="
+      fuse: false;
+      rayOrigin: mouse;">
+  </a-camera>
+
+  <a-entity
+    light="
+      type: directional;
+      intensity: 3.9;
+      castShadow: true;
+      shadowMapHeight: 2048;
+      shadowMapWidth: 2048;
+      shadowCameraTop: 40;
+      shadowCameraBottom: -40;
+      shadowCameraRight: 40;
+      shadowCameraLeft: -40;"
+    position="0 10 0"
+    rotation="-90 0 0"
+    shadow>
+  </a-entity>
+
+  <a-light type="ambient" intensity=".7"></a-light>
+  <!-- Adding the cantap class allows the ground to be clicked -->
+  <a-box
+    id="ground"
+    class="cantap"
+    scale="1000 2 1000"
+    position="0 -0.99 0"
+    material="shader: shadow; transparent: true; opacity: 0.4"
+    shadow>
+  </a-box>
+</a-scene>
+
+</body>
+
+</html>
